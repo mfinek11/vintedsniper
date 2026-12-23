@@ -1,0 +1,38 @@
+ <h3>⭐ Zapisane wyszukiwania</h3>
+ <div id="savedList"></div>
+</section>
+
+<footer>
+ VintedSniper © 2026 | Deal Finder
+</footer>
+</div>
+
+<script>
+function searchDeals(){
+ const q=document.getElementById("query").value.trim();
+ const p=document.getElementById("price").value;
+ if(!q || !p || Number(p)<=0){
+  alert("Wpisz frazę i poprawną cenę!");
+  return;
+ }
+ const url="https://www.vinted.pl/catalog?search_text="+
+ encodeURIComponent(q);
+ window.open(url,"_blank");
+}
+
+function saveSearch(){
+ const q=document.getElementById("query").value.trim();
+ const p=document.getElementById("price").value;
+ const c=document.getElementById("category").value;
+ if(!q || !p || Number(p)<=0){
+  alert("Uzupełnij wyszukiwanie!");
+  return;
+ }
+ const item=document.createElement("div");
+ item.className="saved-item";
+ item.textContent=q+" | "+c+" | do "+p+" zł";
+ document.getElementById("savedList").appendChild(item);
+}
+</script>
+</body>
+</html>
